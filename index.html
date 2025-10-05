@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini Suite • Blog • Directory • Contact</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#121933;
+      --muted:#8fa1ff;
+      --text:#e9ecff;
+      --soft:#c9d2ff;
+      --accent:#6ea8fe;
+      --ok:#3ddc97;
+      --warn:#ffb703;
+      --danger:#ff5d5d;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 1200px at -20% -10%, #1a2456 0%, transparent 50%),
+        radial-gradient(800px 800px at 120% 10%, #1a2456 0%, transparent 50%),
+        var(--bg);
+      letter-spacing:.2px;
+    }
+
+    .wrap{max-width:1100px; margin:32px auto; padding:0 16px;}
+
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; margin-bottom:18px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      font-weight:800; font-size:1.2rem; color:var(--soft);
+    }
+    .logo{
+      width:36px; height:36px; border-radius:10px;
+      background:linear-gradient(135deg,#7aa2ff, #6ee7b7);
+      box-shadow: var(--shadow);
+    }
+
+    .tabs{
+      display:flex; gap:8px; flex-wrap:wrap;
+      padding:6px; background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:999px;
+    }
+    .tab-btn{
+      appearance:none; border:none; cursor:pointer;
+      padding:10px 16px; border-radius:999px;
+      color:var(--soft); background:transparent; font-weight:600;
+      transition: all .15s ease;
+    }
+    .tab-btn[aria-selected="true"]{
+      background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.05));
+      color:var(--text);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.15);
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+    }
+    .grid{display:grid; gap:16px}
+    @media(min-width:880px){ .grid.cols-2{ grid-template-columns: 1fr 1fr } }
+
+    /* Blog */
+    .post{
+      padding:16px; border-radius:14px;
+      background: rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .post h4{ margin:0 0 6px 0 }
+    .muted{ color:var(--muted); font-size:.9rem }
+    .pill{
+      display:inline-flex; align-items:center; gap:6px;
+      padding:4px 10px; border-radius:999px; font-size:.78rem;
+      background:rgba(110,168,254,.15); color:var(--soft);
+      border:1px solid rgba(110,168,254,.35);
+    }
+
+    /* Forms */
+    .form{ display:grid; gap:10px }
+    label{ font-size:.95rem; color:var(--soft) }
+    input, textarea, select, button{
+      width:100%;
+      padding:12px 12px;
+      border-radius:12px;
+      background:#0e1530;
+      color:var(--text);
+      border:1px solid rgba(255,255,255,.12);
+      outline:none;
+    }
+    textarea{ min-height:120px; resize:vertical }
+    input::placeholder, textarea::placeholder{ color:#96a1d8 }
+    .row{ display:grid; gap:10px }
+    @media(min-width:640px){ .row.two { grid-template-columns: 1fr 1fr } }
+    .actions{ display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+    .btn{
+      cursor:pointer; font-weight:700; letter-spacing:.2px;
+      border:none;
+      background: linear-gradient(180deg, #6ea8fe, #5186fc);
+      color:#0a122b; box-shadow: var(--shadow);
+    }
+    .btn.ghost{
+      background:transparent; color:var(--soft);
+      border:1px solid rgba(255,255,255,.15)
+    }
+    .note{ font-size:.9rem; color:var(--soft) }
+
+    /* Directory */
+    .emp{
+      padding:14px; border-radius:14px;
+      background: rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.08);
+      display:grid; gap:4px;
+    }
+    .emp h4{ margin:0 }
+    .tag{ font-size:.75rem; opacity:.9 }
+
+    /* Alerts */
+    .alert{
+      padding:12px 14px; border-radius:12px; font-size:.95rem;
+      border:1px solid rgba(255,255,255,.18);
+    }
+    .alert.ok{ background: rgba(61,220,151,.1); color:#d0ffe9; border-color: rgba(61,220,151,.35) }
+    .alert.err{ background: rgba(255,93,93,.12); color:#ffe2e2; border-color: rgba(255,93,93,.35) }
+
+    footer{ margin:26px 0 8px; text-align:center; color:#9fb2ff; font-size:.88rem }
+    .hide{ display:none !important }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Mini Suite</span>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="blog">Blog</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="directory">Employee Directory</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="contact">Contact</button>
+      </nav>
+    </header>
+
+    <!-- BLOG -->
+    <section id="blog" role="tabpanel">
+      <div class="grid cols-2">
+        <div class="card">
+          <h2>Simple Blog</h2>
+          <p class="note">Add posts below. Posts are saved in your browser (localStorage).</p>
+          <form id="postForm" class="form" novalidate>
+            <div class="row two">
+              <div>
+                <label for="title">Title</label>
+                <input id="title" name="title" type="text" placeholder="Post title" required minlength="3" />
+                <small class="note" id="titleHelp"></small>
+              </div>
+              <div>
+                <label for="author">Author</label>
+                <input id="author" name="author" type="text" placeholder="Your name" required minlength="2" />
+                <small class="note" id="authorHelp"></small>
+              </div>
+            </div>
+            <div>
+              <label for="content">Content</label>
+              <textarea id="content" name="content" placeholder="Write something interesting..." required minlength="20"></textarea>
+              <small class="note" id="contentHelp"></small>
+            </div>
+            <div class="actions">
+              <button class="btn" type="submit">Publish Post</button>
+              <button class="btn ghost" id="clearPosts" type="button" title="Remove all posts">Clear All</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+            <h2 style="margin:0">Posts</h2>
+            <span class="pill"><span>🗂</span><span id="postCount">0</span> posts</span>
+          </div>
+          <div id="postList" class="grid"></div>
+          <div id="noPosts" class="alert err hide">No posts yet. Add your first one!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIRECTORY -->
+    <section id="directory" class="hide" role="tabpanel" aria-hidden="true">
+      <div class="card" style="margin-bottom:16px">
+        <h2>Employee Directory</h2>
+        <div class="row two">
+          <div>
+            <label for="qName">Search by name</label>
+            <input id="qName" type="text" placeholder="e.g., Sara, John" />
+          </div>
+          <div>
+            <label for="qDept">Filter by department</label>
+            <select id="qDept">
+              <option value="">All departments</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid cols-2" id="empGrid"></div>
+      <div id="empEmpty" class="alert err hide" style="margin-top:12px">No employees match your search.</div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="hide" role="tabpanel" aria-hidden="true">
+      <div class="grid cols-2">
+        <div class="card">
+          <h2>Contact Us</h2>
+          <form id="contactForm" class="form" novalidate>
+            <div class="row two">
+              <div>
+                <label for="cName">Full Name</label>
+                <input id="cName" name="name" type="text" placeholder="Your name" required minlength="2" />
+                <small class="note" id="cNameHelp"></small>
+              </div>
+              <div>
+                <label for="cEmail">Email</label>
+                <input id="cEmail" name="email" type="email" placeholder="you@example.com" required />
+                <small class="note" id="cEmailHelp"></small>
+              </div>
+            </div>
+            <div>
+              <label for="cSubject">Subject</label>
+              <input id="cSubject" name="subject" type="text" placeholder="How can we help?" required minlength="3" />
+              <small class="note" id="cSubjectHelp"></small>
+            </div>
+            <div>
+              <label for="cMessage">Message</label>
+              <textarea id="cMessage" name="message" placeholder="Write your message..." required minlength="20"></textarea>
+              <small class="note" id="cMessageHelp"></small>
+            </div>
+            <div class="actions">
+              <button class="btn" type="submit">Send Message</button>
+              <button class="btn ghost" type="reset">Reset</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Status</h2>
+          <div id="contactStatus" class="alert ok hide">Your message was sent (demo). We’ll reply soon.</div>
+          <div id="contactError" class="alert err hide">Please fix the errors in the form above.</div>
+          <p class="note">This is a front-end demo. “Send” validates inputs and shows a success message—no real email is sent.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>© <span id="year"></span> Mini Suite • Vanilla HTML/CSS/JS</footer>
+  </div>
+
+  <script>
+    // ---------- UTILITIES ----------
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+    const show = (el, on=true) => el.classList.toggle('hide', !on);
+
+    // ---------- TABS ----------
+    const tabs = $$('.tab-btn');
+    const panels = ['blog','directory','contact'].map(id => ({ id, el: $('#'+id) }));
+
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => b.setAttribute('aria-selected', String(b===btn)));
+        panels.forEach(p => {
+          const active = p.id === btn.dataset.tab;
+          p.el.toggleAttribute('aria-hidden', !active);
+          show(p.el, active);
+        });
+      });
+    });
+
+    // ---------- BLOG ----------
+    const POST_KEY = 'miniSuite.posts';
+    const postForm = $('#postForm');
+    const postList = $('#postList');
+    const postCount = $('#postCount');
+    const noPosts = $('#noPosts');
+    const clearPostsBtn = $('#clearPosts');
+
+    const defaultPosts = [
+      { id: crypto.randomUUID(), title:'Welcome to the Mini Blog', author:'Admin', content:'This is a simple blog front-end built with vanilla HTML, CSS, and JavaScript. You can add your own posts and they will be saved in your browser.' , createdAt: Date.now()-86400000 },
+      { id: crypto.randomUUID(), title:'What I learned this week', author:'Sara Ali', content:'Working with DOM APIs, Array methods, and basic storage with localStorage. Small steps add up quickly!', createdAt: Date.now()-3600_000 }
+    ];
+
+    function loadPosts(){
+      const raw = localStorage.getItem(POST_KEY);
+      let posts = raw ? JSON.parse(raw) : defaultPosts;
+      // Sort newest first
+      posts.sort((a,b)=> b.createdAt - a.createdAt);
+      return posts;
+    }
+    function savePosts(posts){ localStorage.setItem(POST_KEY, JSON.stringify(posts)); }
+
+    function renderPosts(){
+      const posts = loadPosts();
+      postList.innerHTML = '';
+      posts.forEach(p=>{
+        const el = document.createElement('article');
+        el.className = 'post';
+        const date = new Date(p.createdAt).toLocaleString();
+        el.innerHTML = `
+          <h4>${escapeHtml(p.title)}</h4>
+          <div class="muted" style="margin-bottom:8px">by ${escapeHtml(p.author)} • <time datetime="${new Date(p.createdAt).toISOString()}">${date}</time></div>
+          <p style="margin:0 0 12px">${escapeHtml(p.content)}</p>
+          <div class="actions">
+            <button class="btn ghost" data-id="${p.id}" aria-label="Delete post">Delete</button>
+          </div>
+        `;
+        postList.appendChild(el);
+      });
+      postCount.textContent = String(posts.length);
+      show(noPosts, posts.length===0);
+    }
+
+    postList.addEventListener('click', (e)=>{
+      const btn = e.target.closest('button[data-id]');
+      if(!btn) return;
+      const id = btn.getAttribute('data-id');
+      const posts = loadPosts().filter(p=>p.id!==id);
+      savePosts(posts);
+      renderPosts();
+    });
+
+    postForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const title = $('#title').value.trim();
+      const author = $('#author').value.trim();
+      const content = $('#content').value.trim();
+
+      // Basic validation
+      let ok = true;
+      ok &= showHelp('titleHelp', title.length>=3, 'At least 3 characters.');
+      ok &= showHelp('authorHelp', author.length>=2, 'At least 2 characters.');
+      ok &= showHelp('contentHelp', content.length>=20, 'At least 20 characters.');
+
+      if(!ok) return;
+
+      const posts = loadPosts();
+      posts.unshift({ id: crypto.randomUUID(), title, author, content, createdAt: Date.now() });
+      savePosts(posts);
+      postForm.reset();
+      renderPosts();
+    });
+
+    clearPostsBtn.addEventListener('click', ()=>{
+      if(confirm('Remove all posts?')){ savePosts([]); renderPosts(); }
+    });
+
+    // ---------- DIRECTORY ----------
+    // In a real app you'd fetch('/employees.json'). Here we embed JSON and simulate async.
+    const EMP_DATA = [
+      { id:1, name:'John Doe', position:'Software Engineer', department:'IT', email:'john.doe@example.com' },
+      { id:2, name:'Sara Ali', position:'Marketing Specialist', department:'Marketing', email:'sara.ali@example.com' },
+      { id:3, name:'Omar Khalil', position:'HR Officer', department:'Human Resources', email:'omar.khalil@example.com' },
+      { id:4, name:'Maya Tannous', position:'UX Designer', department:'Design', email:'maya.tannous@example.com' },
+      { id:5, name:'Karim Nassar', position:'Accountant', department:'Finance', email:'karim.nassar@example.com' },
+      { id:6, name:'Layla Saad', position:'Sales Executive', department:'Sales', email:'layla.saad@example.com' }
+    ];
+    function fetchEmployees(){
+      return new Promise(res=> setTimeout(()=> res(EMP_DATA), 250)); // simulate latency
+    }
+
+    const empGrid = $('#empGrid');
+    const empEmpty = $('#empEmpty');
+    const qName = $('#qName');
+    const qDept = $('#qDept');
+
+    function renderDirectory(list){
+      empGrid.innerHTML = '';
+      list.forEach(emp=>{
+        const el = document.createElement('article');
+        el.className = 'emp';
+        el.innerHTML = `
+          <h4>${escapeHtml(emp.name)}</h4>
+          <div class="tag muted">${escapeHtml(emp.position)} • ${escapeHtml(emp.department)}</div>
+          <a class="tag" href="mailto:${encodeURIComponent(emp.email)}">${escapeHtml(emp.email)}</a>
+        `;
+        empGrid.appendChild(el);
+      });
+      show(empEmpty, list.length===0);
+    }
+
+    function populateDeptOptions(data){
+      const depts = Array.from(new Set(data.map(e=>e.department))).sort();
+      depts.forEach(d=>{
+        const opt = document.createElement('option');
+        opt.value = d; opt.textContent = d;
+        qDept.appendChild(opt);
+      });
+    }
+
+    function filterEmployees(data){
+      const name = qName.value.trim().toLowerCase();
+      const dept = qDept.value;
+      return data.filter(e=>{
+        const okName = !name || e.name.toLowerCase().includes(name) || e.position.toLowerCase().includes(name);
+        const okDept = !dept || e.department === dept;
+        return okName && okDept;
+      });
+    }
+
+    // ---------- CONTACT ----------
+    const contactForm = $('#contactForm');
+    const contactOK = $('#contactStatus');
+    const contactERR = $('#contactError');
+
+    contactForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = $('#cName').value.trim();
+      const email = $('#cEmail').value.trim();
+      const subject = $('#cSubject').value.trim();
+      const message = $('#cMessage').value.trim();
+
+      const ok =
+        showHelp('cNameHelp', name.length>=2, 'Please enter at least 2 characters.') &
+        showHelp('cEmailHelp', validEmail(email), 'Please enter a valid email (e.g., you@example.com).') &
+        showHelp('cSubjectHelp', subject.length>=3, 'Please enter at least 3 characters.') &
+        showHelp('cMessageHelp', message.length>=20, 'Please enter at least 20 characters.');
+
+      if(ok){
+        show(contactERR, false);
+        show(contactOK, true);
+        contactForm.reset();
+      }else{
+        show(contactOK, false);
+        show(contactERR, true);
+      }
+    });
+
+    function validEmail(v){
+      // Simple email regex for client-side validation
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    }
+
+    function showHelp(id, condition, msg){
+      const el = $('#'+id);
+      if(condition){
+        el.textContent = '';
+        return true;
+      }else{
+        el.textContent = msg;
+        return false;
+      }
+    }
+
+    function escapeHtml(s){
+      return s.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    // ---------- INIT ----------
+    (async function init(){
+      // Footer year
+      $('#year').textContent = new Date().getFullYear();
+
+      // Blog
+      renderPosts();
+
+      // Directory
+      const emps = await fetchEmployees();
+      populateDeptOptions(emps);
+      renderDirectory(emps);
+
+      ['input','change'].forEach(evt=>{
+        qName.addEventListener(evt, ()=> renderDirectory(filterEmployees(emps)));
+        qDept.addEventListener(evt, ()=> renderDirectory(filterEmployees(emps)));
+      });
+    })();
+  </script>
+</body>
+</html>
